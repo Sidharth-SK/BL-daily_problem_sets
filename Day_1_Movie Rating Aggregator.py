@@ -5,8 +5,9 @@ TASKS
 3. List movies with average rating ≥ 8.5
 4. For each user, find the movie they rated highest
 """
+from typing import Any as any
 from collections import defaultdict
-reviews= [
+reviews: list[dict[str, any]]= [
   {"movie": "Inception",  "user": "alice", "rating": 9},
   {"movie": "Dune",       "user": "bob",   "rating": 8},
   {"movie": "Inception",  "user": "bob",   "rating": 7},
@@ -16,7 +17,7 @@ reviews= [
 ]
 
 #Task 1: Group reviews by movie and compute average rating
-movie_ratings = defaultdict(list)
+movie_ratings: dict[any, list[any]] = defaultdict(list)
 for review in reviews:
     movie_ratings[review["movie"]].append(review["rating"])
 avg_ratings: dict[str, float] = {movie: sum(ratings) / len(ratings) for movie, ratings in movie_ratings.items()}
